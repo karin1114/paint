@@ -43,6 +43,23 @@ static Result draw_command(const char *command, Canvas *c) {
         return DRAWN;
     }
 
+    if (strcmp(s, "rect") == 0) {
+        int p[4];
+        const Result r = read_int_args(p, 4);
+        if (r != DRAWN) {
+            return r;
+        }
+        draw_line(c, p[0], p[3], p[1], p[2]);
+        draw_line(c, p[0], p[1], p[2]-p[0], p[3]-p[1]);
+        draw_line(c, p[0]-p[2], p[3]-p[1], p[2], p[3]);
+        draw_line(c, p[2], p[3], p[], p[]);
+        return DRAWN;
+    }
+
+    if (strcmp(s, "ciecle") == 0) {
+        
+    }
+
     return UNKNOWN;
 }
 
